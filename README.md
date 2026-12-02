@@ -137,7 +137,17 @@ Both skills end by showing you one line in a box, like this:
 Read -docs/prompts/2026-09-14-v4-overnight-prompt.md in full and carry it out tonight. I'm asleep until morning: don't ask me anything, decide alone, and start with the setup steps.
 ```
 
-Open a new Claude Code session on the model named above the box (Fable for the overnight prompt, Opus for a plan prompt unless you chose Fable), paste only that line, and leave. Do not paste the contents of the prompt file.
+Open a new Claude Code session on the model named above the box (Fable for the overnight prompt, Opus for a plan prompt unless you chose Fable), and paste only that line. Do not paste the contents of the prompt file.
+
+Stay at the computer for the first few minutes. The new session first runs one harmless command of every kind the work needs, so that every permission question appears while you can still answer it. When no question is left, it tells you in three ways that you can leave:
+
+- it says "Preflight done. You can go now." aloud,
+- it shows a notification,
+- it ends its first message with a large "YOU CAN GO NOW" banner.
+
+Then it goes on with the work by itself. If it needs something from you instead, it says so in bold and shows no banner.
+
+The spoken line and the notification come from a small script in the skill's folder, `you-can-go.sh`, which uses the Mac's `say` and `osascript` commands.
 
 ## What it produces
 
