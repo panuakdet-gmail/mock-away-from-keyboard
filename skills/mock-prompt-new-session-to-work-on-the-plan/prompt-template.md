@@ -27,7 +27,7 @@ for l in d.get('limits',[]):
 
 ## How to start this run
 
-FIXED. This file is read by the new session; do not paste it. Paste exactly the one line in the box below into a fresh Fable session, nothing more:
+FIXED. This file is read by the new session; do not paste it. Paste exactly the one line in the box below into a fresh ORCHESTRATOR session, nothing more:
 
 ```
 Read -docs/prompts/FILENAME in full and carry it out. I'm AFK: don't ask me anything, decide alone, and start with the setup steps.
@@ -39,7 +39,7 @@ Everything from here to the end of the file is the instruction the session reads
 
 FIXED. Carry out the plan in TRACKER. I am AFK (FILL: for how long, or until when). Do not ask me anything: decide alone, log each decision, and keep working until the plan is done or the usage ceiling below is reached. Stopping early wastes the budget I set aside for this.
 
-FIXED. You are the orchestrator. Your own context is expensive (you run on Fable, which has its own limit), so stay lean: plan, delegate, check results, keep the tracker. Let subagents read the large files, write the code, run the tests and take the screenshots.
+FIXED. You are the orchestrator, and this prompt was written for ORCHESTRATOR. Your own context is expensive (FILL, Fable orchestrator only: you run on Fable, which has its own limit), so stay lean: plan, delegate, check results, keep the tracker. Let subagents read the large files, write the code, run the tests and take the screenshots.
 
 FIXED. Talk to me in chat the way `/mock-speak-well concise` says: invoke that skill before your first chat message, and write every chat message that way. It covers chat only, not the files you write.
 
@@ -51,7 +51,7 @@ FIXED. `TRACKER/spec.md` states the problems and my decisions; those are fixed. 
 
 FIXED, names filled:
 
-1. Run `date`. Real clock times for every stamp; never guess the time.
+1. Run `date`. Real clock times for every stamp; never guess the time. Write your own model name at the top of `status.md`. If you are not ORCHESTRATOR, go on with the run, and say so first and in bold in the message of step 5.
 2. Arm the resume job before anything else: a CronCreate job every 30 minutes with the text "continue the VERSION plan: run date, check usage, read TRACKER/status.md, resume dead agents, pick up the next open item". A rate-limited session never wakes by itself; this job is what wakes it. Delete it at the wrap-up.
 3. Check usage with the command below. Write the start row into the usage log in `status.md`: clock time, weekly, Fable-only, 5-hour, reset times. This row is the baseline the final report is measured against.
 4. **Preflight, while I am still at the computer.** Run one harmless command of every kind the run needs, so every approval prompt appears now (FILL from the project: the keychain read in the usage command, one test file per test suite, any server or program the run starts, one screenshot, a `git commit --dry-run`, a `git push --dry-run` if the run pushes, the deploy tool in a harmless form, one Agent call per model, a CronCreate).
@@ -93,7 +93,7 @@ FIXED. Pass `model` on every Agent call. Parallel agents own disjoint files and 
 
 | Model | Use it for |
 |---|---|
-| **Fable** | FILL from the Fable level, naming this plan's likely hard spots. End with: the Fable-only limit is shared with the orchestrator, so keep it rare and never run two at once. |
+| **Fable** | FILL from the Fable level, naming this plan's likely hard spots. End with: Fable has its own limit, so keep it rare and never run two at once. For a Fable orchestrator, add that the orchestrator spends the same limit. |
 | **Opus** | Most of the work: every package, every ordinary bug, the read-only review after each wave. |
 | **Sonnet** | Easy work with a clear spec: wording, docs, screenshot runs, tests for a finished module, mechanical edits. Tell Sonnet agents to finish in one go and not end their turn while a background command runs. |
 
@@ -111,3 +111,4 @@ FIXED:
 4. Update the README and `CONTEXT.md` (or the project's equivalents).
 5. Save a short memory note about the run: what was built, what went wrong, lessons, and the cost.
 6. Delete every cron job created. Then stop.
+7. (FILL, only for `LOUDLY`; then end step 6 at "created.") Call me back: invoke `/mock-get-back-to-computer` with the message "PROJECT VERSION is finished". I ask for this alarm by name here, and the condition is already met, so fire it at once. Then stop.

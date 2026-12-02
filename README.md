@@ -20,7 +20,7 @@ Both skills start only when you type the command. Claude Code never starts them 
 ## What you need
 
 - **[Claude Code](https://claude.com/claude-code)** on a paid Claude plan. The prompts are built around the plan's usage limits: a weekly limit, a 5-hour limit, and a separate weekly limit for the Fable model.
-- **Access to Fable**, Anthropic's most capable Claude model. The long-running session runs on it, and hands the hardest parts to it.
+- **Access to Fable**, Anthropic's most capable Claude model. The overnight session runs on it. The session that carries out a written plan runs on Opus by default. Both hand the hardest parts to Fable helper agents.
 - **A Mac.** To check your usage, the prompt includes a short command that reads your Claude Code login from the macOS keychain (the Mac's password store). It needs `curl` and `python3`, which come with macOS. On other systems, the rest of the prompt still works, but the session cannot read its usage.
 - **A project in a git repository.** The session creates a branch and works on it.
 
@@ -119,12 +119,15 @@ Run it at the end of the session in which you and Claude wrote the plan:
 /mock-prompt-new-session-to-work-on-the-plan
 /mock-prompt-new-session-to-work-on-the-plan -tracker/export-rework, done by Monday 9:00
 /mock-prompt-new-session-to-work-on-the-plan budget=90 fable=high
+/mock-prompt-new-session-to-work-on-the-plan orchestrator=fable LOUDLY
 ```
 
 It expects the plan in a tracker folder, `-tracker/NAME/`, holding a `spec.md` (the problems and your decisions), a `brief.md` (the facts the work needs, such as paths and measurements) and an `issues/` folder with one file per piece of work. If something is missing, it fixes the tracker before it writes the prompt.
 
 - **`budget=N`** defaults to 95. It defaults to 100 when your weekly usage resets before the work is expected to end, because unused budget is lost at the reset. The session still spends only what the plan needs.
 - **`fable=low`, `fable=medium` or `fable=high`** (default `medium`). Note that this skill says `medium` where the overnight skill says `normal`.
+- **`orchestrator=opus` or `orchestrator=fable`** (default `opus`) is the model of the new session. The new session writes its own model name in `status.md`, and tells you before you leave if it runs on a different model.
+- **`LOUDLY` or `SILENTLY`**, in any casing, sets whether the new session sounds an alarm when it finishes. The alarm needs the `mock-get-back-to-computer` skill, which is not part of this package. If you give neither word, the run finishes silently, and the skill tells you that you can still reply `loudly`.
 
 ### Starting the run
 
@@ -134,7 +137,7 @@ Both skills end by showing you one line in a box, like this:
 Read -docs/prompts/2026-09-14-v4-overnight-prompt.md in full and carry it out tonight. I'm asleep until morning: don't ask me anything, decide alone, and start with the setup steps.
 ```
 
-Open a new Claude Code session on Fable, paste only that line, and leave. Do not paste the contents of the prompt file.
+Open a new Claude Code session on the model named above the box (Fable for the overnight prompt, Opus for a plan prompt unless you chose Fable), paste only that line, and leave. Do not paste the contents of the prompt file.
 
 ## What it produces
 
