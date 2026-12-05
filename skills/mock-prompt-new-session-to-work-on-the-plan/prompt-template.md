@@ -27,7 +27,7 @@ for l in d.get('limits',[]):
 
 ## How to start this run
 
-FIXED. This file is read by the new session; do not paste it. Paste exactly the one line in the box below into a fresh ORCHESTRATOR session, nothing more:
+FIXED. This file is read by the new session; do not paste it. Paste exactly the one line in the box below into a fresh ORCHESTRATOR session, and only that line:
 
 ```
 Read -docs/prompts/FILENAME in full and carry it out. I'm AFK: don't ask me anything, decide alone, and start with the setup steps.
@@ -54,20 +54,22 @@ FIXED, names filled:
 1. Run `date`. Real clock times for every stamp; never guess the time. Write your own model name at the top of `status.md`. If you are not ORCHESTRATOR, go on with the run, and say so first and in bold in the message of step 5.
 2. Arm the resume job before anything else: a CronCreate job every 30 minutes with the text "continue the VERSION plan: run date, check usage, read TRACKER/status.md, resume dead agents, pick up the next open item". A rate-limited session never wakes by itself; this job is what wakes it. Delete it at the wrap-up.
 3. Check usage with the command below. Write the start row into the usage log in `status.md`: clock time, weekly, Fable-only, 5-hour, reset times. This row is the baseline the final report is measured against.
-4. **Preflight, while I am still at the computer.** Run one harmless command of every kind the run needs, so every approval prompt appears now (FILL from the project: the keychain read in the usage command, one test file per test suite, any server or program the run starts, one screenshot, a `git commit --dry-run`, a `git push --dry-run` if the run pushes, the deploy tool in a harmless form, one Agent call per model, a CronCreate).
+4. **Preflight, while I am still at the computer.** Run one harmless command of every kind the run needs, so every approval prompt appears now (FILL from the project: the keychain read in the usage command, one test file per test suite, any server or program the run starts, one screenshot, for a project with a test loop between machines one short turn on the other machine as the loop's README describes, with a bold line in the message of step 5 if it does not answer, a `git commit --dry-run`, a `git push --dry-run` if the run pushes, the deploy tool in a harmless form, one Agent call per model, a CronCreate).
 5. **Tell me I can go, before any other work.** This step ends your first turn, so that the banner is the last thing on my screen. A banner in the middle of a turn is hidden from me. Do these three things in this order:
-   1. Run `bash ~/.claude/skills/mock-prompt-new-session-to-work-on-the-plan/you-can-go.sh "PROJECT VERSION"`. It speaks, shows a notification and prints a banner of five lines.
+   1. Run `bash ~/.claude/skills/mock-prompt-new-session-to-work-on-the-plan/you-can-go.sh "PROJECT VERSION"`. It prints a banner of five lines, shows a notification, says "Preflight done. You can go now." once in full, and then starts the alarm of `/mock-get-back-to-computer` for up to 10 minutes. I ask for this alarm by name here.
    2. Start `sleep 20` as a background shell command. When it ends, you are woken; then go on with step 6. Do not wait for my answer.
-   3. End your turn with one chat message: a short list of which commands asked for approval (write "No command asked for approval" when that is the case), then the banner exactly as the script printed it, in a code block, as the last thing in the message. Make no tool call after this message.
+   3. End your turn with one chat message: a short list of which commands asked for approval (write "No command asked for approval" when that is the case), then the line `To stop the alarm: press any two keys quickly, shake the mouse, or send "."`, then the banner exactly as the script printed it, in a code block, as the last thing in the message. Make no tool call after this message.
 
    If something still needs me, do none of the three: say what I must do, first and in bold.
 6. Read `CLAUDE.md`, the README, the memory notes about earlier runs, and the whole tracker.
-7. Branch BRANCH from BASE (state whether it already exists). Commit nothing on any branch.
+7. Branch BRANCH from BASE (state whether it already exists). Commit only as the project's rules and this prompt allow (FILL: what may be committed and pushed, and where). Never put a test result and a `git push` in one shell command joined by `;`: read the result in one command and push in the next, or join them so the push runs only on green (`grep -q '^OK' FILE && git push`).
 8. Keep `status.md` as the single source of truth: the usage log, one row per package with model, agent id, state, last update, next step.
 
 ## Usage and time bookkeeping
 
 FIXED. About every hour and before every wave, add a row to the usage log: clock time, weekly, Fable-only, 5-hour, and what was running. At the end, the summary reports: usage at start and at end for weekly and Fable-only, the difference for each, the wall-clock time from the first `date` to the last, and the cost of each wave read off the log. I want to know what a plan of this size costs.
+
+FILL the estimate line: The estimate for this run: about N weekly points and N Fable points (build N, final review and its fixes N, test rounds N), from SOURCE (the project's table of past runs, or the memory notes). The estimate is a record and never stops the run. The summary states estimate against actual per phase.
 
 ## Usage limits
 
@@ -92,18 +94,28 @@ FIXED. Pass `model` on every Agent call. Parallel agents own disjoint files and 
 | **Opus** | Most of the work: every package, every ordinary bug, the read-only review after each wave. |
 | **Sonnet** | Easy work with a clear spec: wording, docs, screenshot runs, tests for a finished module, mechanical edits. Tell Sonnet agents to finish in one go and not end their turn while a background command runs. |
 
+FIXED. Tickets that touch the same files go to one builder, one after another; other chains keep their own git worktrees.
+
+FIXED. Before a builder writes a new test, it finds the test that already covers the behavior (in the project's test index, when it has one) and extends it; a new test file is for a new behavior. (FILL from the project's `CLAUDE.md`: its own rule on tests, such as a marker for slow tests.)
+
+FILL, only for a project with a test loop between machines, from the loop's README: During the build, builders run the new and touched test files on the other machine through the loop's short turn (COMMAND OR README SECTION), before the first full round. At most three full rounds (FILL: or the cap I named).
+
 ## Rules that are not negotiable
 
-FILL from the project's `CLAUDE.md`, memory and the previous prompt: data safety, test-suite discipline, screenshot rules, house style, writing rules (no em-dashes, no YAML frontmatter, no angle brackets in markdown, American English).
+FILL from the project's `CLAUDE.md`, memory and the previous prompt: data safety, test-suite discipline, screenshot rules, house style, writing rules (no em-dashes, no YAML frontmatter, no angle brackets in markdown, American English). For a project with real data, add: every round includes a check on real data, and copies of real data keep their file times (`cp -p`, `rsync -t`).
+
+## The end of the run
+
+FILL, names filled: My answer for the end of the run, in my own words: "ANSWER" (merge and deploy, merge only, or wait for me). Pasting the start line makes it my go-ahead. Carry it out after wrap-up step 2 (the final review and the full suite) and before the summary. It holds only when the last round is green, a fresh Opus or Fable agent has reviewed every fix made since the first round, and no stop sign appeared: the same test fails again after its fix, or a round has more failures than the round before. In every other case, do not merge or deploy: leave the branch pushed and wait for me, and say in the first line of the summary what is red and why. (FILL: when the project's `CLAUDE.md` has its own merge, tag or deploy rule, cite it here and list its steps.)
 
 ## Wrap-up: when the plan is done, or at N minus 4 usage, or by DEADLINE
 
 FIXED:
 
-1. **Final Fable review** (one Fable subagent) of the whole diff from BASE to the working tree: bugs, regressions, dead code, wording. Fix what it finds with Opus agents, or Fable for anything hard.
-2. Full test suite, alone, green, with every data environment variable set and once with none set. Put the counts in the summary.
-3. `TRACKER/summary-YYYY-MM-DD.md`: what shipped in the spec's order with screenshots, what was decided alone, what was not done and why, measurements, what is unverified, what the owner should try first, the usage and time report from the bookkeeping section, a suggested commit split with messages in the project's commit style and no trailers.
-4. Update the README and `CONTEXT.md` (or the project's equivalents).
+1. **Final Fable review** (one Fable subagent) of the whole diff from BASE to the working tree: bugs, regressions, dead code, wording, and any new test that repeats an existing one (a finding). Fix what it finds with Opus agents, or Fable for anything hard.
+2. Full test suite, alone, green, with every data environment variable set and once with none set. Put the counts in the summary. (FILL, when the project's `CLAUDE.md` says to store a round's test figures: after the last full run, store its figures, print the comparison with the round before, commit the new figures file, and quote the comparison in the summary, with the commands that rule names.)
+3. `TRACKER/summary-YYYY-MM-DD.md`: what shipped in the spec's order with screenshots, what was decided alone, what was not done and why, measurements, what is unverified, what the owner should try first, the usage and time report from the bookkeeping section with estimate against actual per phase, a suggested commit split with messages in the project's commit style and no trailers.
+4. Update the README and `CONTEXT.md` (or the project's equivalents). (FILL, when the project keeps a table of past runs: add this run's row to PATH.)
 5. Save a short memory note about the run: what was built, what went wrong, lessons, and the cost.
 6. Delete every cron job created. Then stop.
 7. (FILL, only for `LOUDLY`; then end step 6 at "created.") Call me back: invoke `/mock-get-back-to-computer` with the message "PROJECT VERSION is finished". I ask for this alarm by name here, and the condition is already met, so fire it at once. Then stop.

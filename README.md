@@ -124,6 +124,8 @@ Run it at the end of the session in which you and Claude wrote the plan:
 
 It expects the plan in a tracker folder, `-tracker/NAME/`, holding a `spec.md` (the problems and your decisions), a `brief.md` (the facts the work needs, such as paths and measurements) and an `issues/` folder with one file per piece of work. If something is missing, it fixes the tracker before it writes the prompt.
 
+Before it writes the prompt, it asks you what the new session does when the work is done: merge and deploy, merge only, or wait for you. It skips the question when you already said so. It also estimates the cost of the run, and asks whether to go ahead only when the estimate is larger than what is left of your weekly usage.
+
 - **`budget=N`** defaults to 95. It defaults to 100 when your weekly usage resets before the work is expected to end, because unused budget is lost at the reset. The session still spends only what the plan needs.
 - **`fable=low`, `fable=medium` or `fable=high`** (default `medium`). Note that this skill says `medium` where the overnight skill says `normal`.
 - **`orchestrator=opus` or `orchestrator=fable`** (default `opus`) is the model of the new session. The new session writes its own model name in `status.md`, and tells you before you leave if it runs on a different model.
@@ -141,13 +143,14 @@ Open a new Claude Code session on the model named above the box (Fable for the o
 
 Stay at the computer for the first few minutes. The new session first runs one harmless command of every kind the work needs, so that every permission question appears while you can still answer it. When no question is left, it tells you in three ways that you can leave:
 
-- it says "Preflight done. You can go now." aloud,
+- it says "Preflight done. You can go now." aloud, once in full,
 - it shows a notification,
-- it ends its first message with a large "YOU CAN GO NOW" banner.
+- it ends its first message with a large "YOU CAN GO NOW" banner,
+- it starts an alarm that repeats the sentence for up to 10 minutes, when the skill `mock-get-back-to-computer` is installed beside this one. Stop the alarm by pressing any two keys quickly, by shaking the mouse, or by sending `.` as a prompt.
 
 Then it goes on with the work by itself. If it needs something from you instead, it says so in bold and shows no banner.
 
-The spoken line and the notification come from a small script in the skill's folder, `you-can-go.sh`, which uses the Mac's `say` and `osascript` commands.
+The spoken line, the notification and the alarm come from a small script in the skill's folder, `you-can-go.sh`, which uses the Mac's `say` and `osascript` commands. The sentence is said to the end before the alarm starts, so typing in another window cannot hide it.
 
 ## What it produces
 
@@ -170,7 +173,7 @@ The new session then keeps its own records while it works:
                         usage and time spent, and a suggested way to split the commits
 ```
 
-The session never commits. You review the work in the morning and commit it yourself.
+The overnight session never commits. You review the work in the morning and commit it yourself. The plan session commits and pushes only as your project's rules and the prompt allow. At the end it merges or deploys only when you gave that answer, the last test round is green and a fresh agent has reviewed every fix; in every other case it leaves the branch and waits for you.
 
 ## Credits
 
