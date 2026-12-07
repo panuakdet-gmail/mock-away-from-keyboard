@@ -98,6 +98,10 @@ FIXED. Tickets that touch the same files go to one builder, one after another; o
 
 FIXED. Before a builder writes a new test, it finds the test that already covers the behavior (in the project's test index, when it has one) and extends it; a new test file is for a new behavior. (FILL from the project's `CLAUDE.md`: its own rule on tests, such as a marker for slow tests.)
 
+FIXED, for a project with a test suite. Builders write every test of a wave first. Then one fresh agent of at least the builders' model tier (FILL: the model the project's rule names, otherwise Fable) reviews all the changed tests of that wave in one pass, before any full suite run on them. Every review is a new agent: never continue an earlier reviewer, because it pays for its whole history again at every call.
+
+FILL, only when the project's `CLAUDE.md` or docs have their own rules on writing, reviewing or running tests: those rules as a numbered list in the order the session does them, each step with its command, and the command or check that refuses or fails when a step was skipped. Leave this paragraph out for a project without such rules.
+
 FILL, only for a project with a test loop between machines, from the loop's README: During the build, builders run the new and touched test files on the other machine through the loop's short turn (COMMAND OR README SECTION), before the first full round. At most three full rounds (FILL: or the cap I named).
 
 ## Rules that are not negotiable
